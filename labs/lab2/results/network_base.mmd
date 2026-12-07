@@ -1,0 +1,28 @@
+---
+title: Оптимальные потоки (базовый сценарий)
+---
+flowchart LR
+    W0["Склад А<br/>запас 198 т"]:::warehouse
+    W1["Склад Б<br/>запас 172 т"]:::warehouse
+    W2["Склад В<br/>запас 145 т"]:::warehouse
+    W3["Склад Г<br/>запас 119 т"]:::warehouse
+    S0["Магазин 1<br/>спрос 119 т"]:::shop
+    S1["Магазин 2<br/>спрос 125 т"]:::shop
+    S2["Магазин 3<br/>спрос 79 т"]:::shop
+    S3["Магазин 4<br/>спрос 68 т"]:::shop
+    S4["Магазин 5<br/>спрос 79 т"]:::shop
+    W0 -- "авто: 43 т" --> S0
+    W0 -- "авто: 48 т" --> S1
+    W1 -- "авто: 31 т" --> S0
+    W1 -- "авто: 43 т" --> S2
+    W1 -- "авто: 38 т" --> S3
+    W2 -- "авто: 36 т" --> S2
+    W2 -- "авто: 30 т" --> S3
+    W2 -- "авто: 79 т" --> S4
+    W3 -- "авто: 45 т" --> S0
+    W3 -- "авто: 66 т" --> S1
+    W0 -- "ж/д: 11 т" --> S1
+    classDef warehouse fill:#4C9F70,stroke:#2f5d43,color:#fff,stroke-width:2px
+    classDef shop fill:#E0A458,stroke:#8a5a1e,color:#fff,stroke-width:2px
+    linkStyle 0,1,2,3,4,5,6,7,8,9 stroke:#2b6cb0,stroke-width:2px
+    linkStyle 10 stroke:#C0504D,stroke-width:2.5px
